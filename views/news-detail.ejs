@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+    <title><%= post.title %></title>
+</head>
+<body>
+<nav>
+    <a href="/">Trang chủ</a>
+    <a href="/news">Tin tức</a>
+    <% if (user) { %>
+        <span>Xin chào, <%= user.username %></span>
+        <a href="/logout">Đăng xuất</a>
+    <% } else { %>
+        <a href="/login">Đăng nhập</a>
+    <% } %>
+<h1><%= post.title %></h1>
+<p><%= post.description %></p>
+</body>
+</html>

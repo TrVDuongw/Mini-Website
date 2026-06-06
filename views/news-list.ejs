@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Danh sách bài viết</title>
+</head>
+<body>
+<h1>Danh sách bài viết</h1>
+<nav>
+    <a href="/">Trang chủ</a>
+    <a href="/news">Tin tức</a>
+    <% if (user) { %>
+        <span>Xin chào, <%= user.username %></span>
+        <a href="/logout">Đăng xuất</a>
+    <% } else { %>
+        <a href="/login">Đăng nhập</a>
+    <% } %>
+    <% if (user) { %>
+        <a href="/news/add">Thêm bài viết</a>
+    <% } %>
+</nav>
+<ul>
+    <% posts.forEach(post => { %>
+        <li>
+            <h3>
+                <a href="/news/<%= post.id %>">
+                    <%= post.title %>
+                </a>
+                <% if (user) { %>
+                    <a href="/news/<%= post.id %>/edit">Sửa</a>
+                    <form action="/news/<%= post.id %>/delete" method="POST" style="display:inline;">
+                        <button type="submit">Xóa</button>
+                    </form>
+                <% } %>
+            </h3>
+
+        </li>
+    <% }) %>
+</ul>
+</body>
+</html>
